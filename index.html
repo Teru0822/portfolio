@@ -4,238 +4,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>山下輝海 | Portfolio</title>
-<meta name="description" content="徳島大学の学生エンジニア、山下輝海のポートフォリオ。OpenGLだけで作った3Dゲーム、防災メタバース、Steamで発売中のゲームなど6つの作品を、触って遊びながら見られます。">
+<meta name="description" content="徳島大学の学生エンジニア、山下輝海のポートフォリオ。OpenGLだけで作った3Dゲーム、防災メタバース、Steamで発売中のゲームなど、6つの作品を紹介しています。">
 <meta property="og:title" content="山下輝海 | Portfolio">
 <meta property="og:description" content="世界を、ゼロからつくる。徳島大学の学生エンジニアのポートフォリオ。">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://teru0822.github.io/portfolio/">
+<link rel="alternate" hreflang="ja" href="https://teru0822.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://teru0822.github.io/portfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://teru0822.github.io/portfolio/">
 <meta name="theme-color" content="#0C5FA6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C5FA6'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23FFC93C'/%3E%3Cpath d='M0 20q4-3 8 0t8 0 8 0 8 0v12H0z' fill='%2329C3CF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+2:wght@500..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#about">本文へ移動</a>
 
 <header class="nav" id="nav">
-  <a class="nav-name" href="#hero">山下輝海</a>
+  <a class="nav-name" href="#hero">Portfolio</a>
   <nav aria-label="ページ内">
     <a href="#about">自己紹介</a>
     <a href="#works">作品</a>
-    <a href="#research">研究</a>
     <a href="#skills">技術</a>
+    <a class="nav-mail" href="#contact">連絡先</a>
+    <a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="EN (English version)">EN</a>
   </nav>
-  <div class="stamps" id="stamps" role="group" aria-label="遊んだ作品のスタンプ">
-    <a href="#hf" data-s="hf" aria-label="Heaven's Fortress"></a><a href="#gl" data-s="gl" aria-label="OpenGL講座"></a><a href="#toku" data-s="toku" aria-label="Tokudiverse"></a><a href="#odd" data-s="odd" aria-label="ODD ODDS"></a><a href="#proxi" data-s="proxi" aria-label="ProxiPass"></a><a href="#ai" data-s="ai" aria-label="画像認識AI"></a>
-    <span class="stamps-n"><small>スタンプ</small> <b id="stampN">0</b>/6</span>
-  </div>
-  <div class="road" id="road" aria-hidden="true"><svg viewBox="0 0 46 26"><path d="M3 18v-5q0-3 4-3h4l5-7h13l6 7q8 0 8 5v3z" fill="#1ED24B" stroke="#0F2742" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 10l3.5-4.5H22V10zM25 10V5.5h3L31.5 10z" fill="#CBE8F8"/><circle cx="12" cy="19" r="5" fill="#0F2742"/><circle cx="34" cy="19" r="5" fill="#0F2742"/><circle cx="12" cy="19" r="1.8" fill="#fff"/><circle cx="34" cy="19" r="1.8" fill="#fff"/></svg></div>
 </header>
 
-<main>
-<!-- ================= HERO ================= -->
-<section id="hero">
-  <div class="stage" id="heroStage"><div class="labels" id="labels"></div></div>
-  <div class="hero-copy">
-    <h1><span class="hero-name">山下輝海</span><span class="hero-latin">Terumi Yamashita</span></h1>
-    <p class="hero-lead">世界を、ゼロからつくる。</p>
-    <p class="hero-sub">徳島大学の学生エンジニア。OpenGLとSDLだけで3Dゲームを書き上げ、学内コンペで最優秀賞。チームで作った「ODD ODDS」をSteamで発売し、防災メタバースの研究もしています。</p>
-    <div class="hero-cta">
-      <button class="btn btn-sun" id="driveBtn" type="button">島をドライブする</button>
-      <a class="btn btn-ghost" href="#works">作品を見る</a>
-    </div>
-  </div>
-  <p class="hero-tip" id="heroTip"><span class="for-key">島をクリック</span><span class="for-touch">島をタップ</span>すると、車がそこまで走ります</p>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="over" id="over">
+  <nav class="labels" id="labels" aria-label="島の作品"></nav>
+  <nav class="map" id="map" aria-label="島の地図"></nav>
   <div class="hud" id="hud" hidden>
-    <p class="hud-keys"><span class="for-key"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> か矢印キーで運転</span><span class="for-touch">進みたい方を長押し</span></p>
-    <button class="btn btn-ink" id="exitBtn" type="button">車を降りる</button>
+    <p class="hud-keys"><span class="for-key">矢印キーで運転</span><span class="for-touch">進みたい場所を長押し</span></p>
+    <button class="btn btn-ink" id="exitBtn" type="button">運転をやめる</button>
   </div>
   <a class="near" id="near" href="#hf" hidden><span id="nearName"></span><small>この作品を見る</small></a>
-  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 8 240 8 360 30s240 22 360 0 240-22 360 0 240 22 360 0v30H0z"/></svg>
+</div>
+<main>
+<!-- ================= HERO ================= -->
+<section id="hero" class="view">
+  <div class="hero-copy">
+    <h1>山下輝海<span lang="en">Terumi Yamashita</span></h1>
+    <p class="hero-lead">世界を、<br>ゼロからつくる。</p>
+    <p class="hero-sub">徳島大学の学生エンジニア。OpenGLとSDLだけで書いた3Dゲームで、学内コンペ最優秀賞。チームで作った「ODD ODDS」をSteamで発売中です。</p>
+    <div class="btn-row">
+      <a class="btn btn-sun" href="#works">作品を見る</a>
+      <button class="btn btn-ghost" id="driveBtn" type="button">島をドライブする</button>
+    </div>
+  </div>
 </section>
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
-  <div class="wrap about">
-    <div class="about-head">
-      <h2>こんにちは。</h2>
-      <p>お時間に合わせて読めます。</p>
-      <div class="seg" role="tablist" aria-label="自己紹介の長さ" id="aboutSeg">
-        <button role="tab" id="t0" aria-controls="p0" aria-selected="false" tabindex="-1" type="button">5秒</button>
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">30秒</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">ぜんぶ</button>
-      </div>
-    </div>
-    <div class="about-body">
-      <div role="tabpanel" id="p0" aria-labelledby="t0" class="about-5" hidden>
-        <p>作りたいものに合わせて、<br><em>技術から選んで</em>つくる<br>エンジニア志望の学生です。</p>
-      </div>
-      <div role="tabpanel" id="p1" aria-labelledby="t1" class="about-30">
-        <dl>
+  <div class="wrap"><div class="panel about">
+    <h2>自己紹介</h2>
+    <p class="lead">作りたいものに合わせて、技術から選んでつくる、エンジニア志望の学生です。</p>
+    <dl>
           <div><dt>仕事</dt><dd><b>地図製作会社で、CADのプラグイン開発</b>アルバイト4年目。C++（Qt）での実装と、RPAによるテスト自動化を担当。</dd></div>
           <div><dt>研究</dt><dd><b>防災訓練ができるバーチャルキャンパス</b>「Tokudiverse」のWebGL化を担当。ブラウザだけで誰でも参加できるようにしています。</dd></div>
-          <div><dt>個人</dt><dd><b>3Dゲームをつくって、世に出す</b>OpenGLとSDLだけで書いた作品が学内コンペで最優秀賞。チームで作った「ODD ODDS」はSteamで発売中です。</dd></div>
+          <div><dt>制作</dt><dd><b>3Dゲームをつくって、世に出す</b>OpenGLとSDLだけで書いた作品が学内コンペで最優秀賞。チームで作った「ODD ODDS」はSteamで発売中です。</dd></div>
         </dl>
-      </div>
-      <div role="tabpanel" id="p2" aria-labelledby="t2" class="about-all" hidden>
+    <details><summary>くわしく読む</summary>
         <p>徳島大学に在籍するエンジニア志望の学生です。OpenGLやSDLのみを使った低レイヤ3Dゲームから、<strong>Unityを使ったSteamゲーム・メタバース</strong>まで、作りたいものに合わせて技術を選んでプロダクトを作っています。</p>
         <p>大学入学当初から地図製作会社でアルバイトを続けており、今年で4年目になります。自社CADソフトの<strong>プラグイン開発課</strong>に所属し、主に<strong>C++（Qt）</strong>でプラグインを実装。最近は、プラグインテストのフローチャート作成から<strong>PyAutoGUIによるRPA</strong>でのテスト自動化までを担当しています。</p>
         <p>研究室では<strong>Tokudiverse</strong>という防災訓練向けバーチャルキャンパスを開発。自分が担当しているのはその<strong>WebGL化</strong>で、広大なキャンパス空間をブラウザ上でも軽快に動作させ、地震・津波・ミサイル避難など様々なシナリオをどこでも・誰でもプレイできる環境を実現しています。</p>
         <p>個人では、Blenderでモデルやテクスチャをゼロから制作し、OpenGLでそれらを読み込んで自由に表現するまでの一貫した技術を構築。その知見を<strong>解説動画</strong>にまとめ、同じ道を歩む人たちに向けて発信する活動もしています。また、<strong>Keras</strong>を使ったグー・チョキ・パーの画像認識AIの制作も経験しています。</p>
-      </div>
-    </div>
-  </div>
+    </details>
+  </div></div>
 </section>
 
 <!-- ================= WORKS ================= -->
-<div id="works">
-  <div class="wrap works-intro">
-    <h2>6つの作品は、<br class="sp">ぜんぶ触れます。</h2>
-    <p>作品ごとに小さな遊びを用意しました。遊ぶと、右上にスタンプがたまります。</p>
-    <ul class="index">
-      <li><a href="#hf" data-s="hf"><img src="images/web/hf-street.webp" alt="" loading="lazy" width="400" height="300"><b>Heaven's Fortress</b><span>OpenGL製の対戦3Dワールド</span></a></li>
-      <li><a href="#gl" data-s="gl"><img src="images/web/video-2.webp" alt="" loading="lazy" width="400" height="300"><b>OpenGL講座</b><span>3Dゲーム制作の解説動画</span></a></li>
-      <li><a href="#toku" data-s="toku"><img src="images/web/toku-vr.webp" alt="" loading="lazy" width="400" height="300"><b>Tokudiverse</b><span>防災訓練メタバース</span></a></li>
-      <li><a href="#odd" data-s="odd"><img src="images/web/oddodds.webp" alt="" loading="lazy" width="400" height="300"><b>ODD ODDS</b><span>Steamで発売中のゲーム</span></a></li>
-      <li><a href="#proxi" data-s="proxi"><img src="images/web/proxipass.webp" alt="" loading="lazy" width="400" height="300"><b>ProxiPass</b><span>LAN内ファイル共有アプリ</span></a></li>
-      <li><a href="#ai" data-s="ai"><img src="images/web/ai-paper.webp" alt="" loading="lazy" width="400" height="300"><b>画像認識AI</b><span>手の形を見分けるAI</span></a></li>
-    </ul>
-  </div>
-
-  <!-- 1 Heaven's Fortress -->
-  <section id="hf" class="world w-hf">
-    <div class="hf-top">
-      <img src="images/web/hf-title.webp" width="1920" height="1080" alt="Heaven's Fortressのタイトル画面。空に浮かぶ要塞と赤い紋章" class="hf-bg" loading="lazy">
-      <p class="seal"><b>最優秀賞</b><span>徳島大学 学内コンペ</span></p>
+<section id="works">
+  <div class="wrap">
+    <h2 class="vh">作品</h2>
+    <div class="tabs" role="tablist" aria-label="作品を選ぶ">
+      <button type="button" role="tab" id="tab-hf" aria-controls="hf" aria-selected="true"><img src="images/web/hf-street.webp" alt="" width="88" height="66"><span><b>Heaven's Fortress</b><small>3D対戦ゲーム</small></span></button>
+      <button type="button" role="tab" id="tab-gl" aria-controls="gl" aria-selected="false" tabindex="-1"><img src="images/web/video-2.webp" alt="" width="88" height="66"><span><b>OpenGL講座</b><small>解説動画</small></span></button>
+      <button type="button" role="tab" id="tab-toku" aria-controls="toku" aria-selected="false" tabindex="-1"><img src="images/web/toku-vr.webp" alt="" width="88" height="66"><span><b>Tokudiverse</b><small>防災メタバース</small></span></button>
+      <button type="button" role="tab" id="tab-ai" aria-controls="ai" aria-selected="false" tabindex="-1"><img src="images/web/ai-paper.webp" alt="" width="88" height="66"><span><b>画像認識AI</b><small>機械学習</small></span></button>
+      <button type="button" role="tab" id="tab-odd" aria-controls="odd" aria-selected="false" tabindex="-1"><img src="images/web/oddodds.webp" alt="" width="88" height="66"><span><b>ODD ODDS</b><small>Steamで発売中</small></span></button>
+      <button type="button" role="tab" id="tab-proxi" aria-controls="proxi" aria-selected="false" tabindex="-1"><img src="images/web/proxipass.webp" alt="" width="88" height="66"><span><b>ProxiPass</b><small>ファイル共有</small></span></button>
     </div>
-    <div class="wrap hf-main">
-      <div class="hf-text">
-        <h3>Heaven's Fortress</h3>
-        <p class="lead">OpenGLとSDLだけで書いた、4人対戦の3Dワールド。</p>
-        <p>4つのミニゲームが、ひとつのワールドに入っています。Linuxで制作し、通信はUDP。C++初心者ながら、AIを使わずに自力でコーディングしました。</p>
-        <p>コンペ後にリファクタリングし、Windows・Linux・macOSで動くようにしてGitHubで公開。ビルド方法もREADMEにまとめています。</p>
+    <div class="stage">
+      <div class="work w-hf" id="hf" role="tabpanel" aria-labelledby="tab-hf">
+        <header><div><h3>Heaven's Fortress</h3><p class="lead">OpenGLとSDLだけで書いた、4人対戦の3Dワールド。</p></div><p class="seal"><b>最優秀賞</b><span>徳島大学<br>学内コンペ</span></p></header>
+        <div class="shots" role="group" aria-label="ゲーム画面の写真">
+          <div class="shot-tabs" id="shotTabs"></div>
+          <figure><div class="shot" id="shot"><img id="shotImg" src="images/web/hf-street.webp" alt="レンガの家が並ぶ通り" width="1600" height="900"><button type="button" id="shotPrev" aria-label="前の写真"></button><button type="button" id="shotNext" aria-label="次の写真"></button></div>
+          <figcaption aria-live="polite"><b id="shotName"></b><span id="shotNo"></span></figcaption></figure>
+        </div>
+        <div class="cols"><p>4つのミニゲームが、ひとつのワールドに入っています。Linuxで制作し、通信はUDP。C++初心者ながら、AIを使わずに自力でコーディングしました。</p>
+        <p>コンペ後にリファクタリングし、Windows・Linux・macOSで動くようにしてGitHubで公開。ビルド方法もREADMEにまとめています。</p></div>
         <p class="tech">C++ / OpenGL / SDL / UDP通信 / クロスプラットフォーム</p>
         <a class="btn btn-sun" href="https://github.com/Teru0822/Heaven-sFortress" target="_blank" rel="noopener">GitHubで見る</a>
       </div>
-      <div class="gates" id="gates">
-        <p class="play-hint">門をえらぶと、中のゲームに入れます</p>
-        <div class="gate-grid" id="gateGrid">
-          <button type="button" data-g="tank"><img src="images/web/gate-tank.webp" width="900" height="500" alt="" loading="lazy"><span>TOKUDAI OF TANKS<small>戦車戦</small></span></button>
-          <button type="button" data-g="chess"><img src="images/web/gate-chess.webp" width="900" height="500" alt="" loading="lazy"><span>ULTIMATE CHESS<small>チェス</small></span></button>
-          <button type="button" data-g="fps"><img src="images/web/gate-fps.webp" width="900" height="500" alt="" loading="lazy"><span>MODERN NINJA<small>FPS</small></span></button>
-          <button type="button" data-g="race"><img src="images/web/gate-race.webp" width="900" height="500" alt="" loading="lazy"><span>ASFALT FURY<small>レース</small></span></button>
-        </div>
-        <div class="gate-view" id="gateView" hidden>
-          <img id="gateImg" alt="">
-          <div class="gate-bar"><button type="button" id="gateBack">門にもどる</button><b id="gateName"></b><button type="button" id="gateNext">次の画面</button></div>
-        </div>
-      </div>
-    </div>
-    <ul class="wrap hf-strip" aria-label="ワールドの風景">
-      <li><img src="images/web/hf-door.webp" width="1400" height="788" alt="石畳の先にある木の扉" loading="lazy"></li>
-      <li><img src="images/web/hf-street.webp" width="1600" height="900" alt="レンガの家が並ぶ通り" loading="lazy"></li>
-      <li><img src="images/web/hf-plaza.webp" width="1600" height="900" alt="プレイヤーが立つ広場" loading="lazy"></li>
-      <li><img src="images/web/hf-result.webp" width="1400" height="788" alt="空に掲げられた対戦結果のボード" loading="lazy"></li>
-    </ul>
-  </section>
-
-  <!-- 2 OpenGL -->
-  <section id="gl" class="world w-gl">
-    <div class="wrap gl-grid">
-      <div class="gl-text">
-        <h3>OpenGL<br class="pc"> 3Dゲーム<br>開発解説シリーズ</h3>
-        <p class="lead">つくれるようになったので、つくり方を動画にしました。</p>
+      <div class="work w-gl" id="gl" role="tabpanel" aria-labelledby="tab-gl">
+        <header><div><h3>OpenGL 3Dゲーム<br>開発解説シリーズ</h3><p class="lead">つくれるようになったので、つくり方を動画にしました。</p></div></header>
+        <div class="videos"><article><button class="yt" type="button" data-v="2qXD-DStvgk" data-t="1651" aria-label="第一回を再生"><img src="images/web/video-1.webp" width="960" height="540" alt="" loading="lazy"></button><p><b>OpenGLによる3Dゲーム制作講座 <span class="nb">第一回</span></b><a href="https://www.youtube.com/watch?v=2qXD-DStvgk&amp;t=1651s" target="_blank" rel="noopener">YouTubeで見る</a></p></article>
+      <article><button class="yt" type="button" data-v="Q8Nb7K4do-M" data-t="2" aria-label="第二回・第三回を再生"><img src="images/web/video-2.webp" width="960" height="540" alt="" loading="lazy"></button><p><b>OpenGLによる3Dゲーム制作講座 <span class="nb">第二回・第三回</span></b><a href="https://www.youtube.com/watch?v=Q8Nb7K4do-M&amp;t=2s" target="_blank" rel="noopener">YouTubeで見る</a></p></article></div>
         <p>Blenderでモデルとテクスチャをゼロから制作し、OpenGLで読み込んで、3Dゲームとして動かすまで。低レイヤ開発を学びたい人に向けて発信しています。</p>
         <p class="tech">C++ / OpenGL / Blender / SDL</p>
       </div>
-      <div class="pipe">
-        <div class="stage" id="pipeStage"></div>
-        <div class="pipe-ctl">
-          <p id="pipeMsg" aria-live="polite">つまみを動かすと、島が組み上がります</p>
-          <input type="range" id="pipeRange" min="0" max="5" step="0.01" value="5" aria-label="描画の段階">
-          <div class="pipe-steps" id="pipeSteps"><button type="button" data-v="1">頂点</button><button type="button" data-v="2">線</button><button type="button" data-v="3">面</button><button type="button" data-v="4">光</button><button type="button" data-v="5">質感</button></div>
-        </div>
-      </div>
-    </div>
-    <div class="wrap videos">
-      <article><button class="yt" type="button" data-id="2qXD-DStvgk" data-t="1651" aria-label="第一回を再生"><img src="images/web/video-1.webp" width="960" height="540" alt="" loading="lazy"></button>
-        <h4>OpenGLによる3Dゲーム制作講座 <span class="nb">第一回</span></h4><a href="https://www.youtube.com/watch?v=2qXD-DStvgk&amp;t=1651s" target="_blank" rel="noopener">YouTubeで見る</a></article>
-      <article><button class="yt" type="button" data-id="Q8Nb7K4do-M" data-t="2" aria-label="第二回・第三回を再生"><img src="images/web/video-2.webp" width="960" height="540" alt="" loading="lazy"></button>
-        <h4>OpenGLによる3Dゲーム制作講座 <span class="nb">第二回・第三回</span></h4><a href="https://www.youtube.com/watch?v=Q8Nb7K4do-M&amp;t=2s" target="_blank" rel="noopener">YouTubeで見る</a></article>
-    </div>
-  </section>
-
-  <!-- 3 Tokudiverse -->
-  <section id="toku" class="world w-toku">
-    <div class="wrap">
-      <div class="toku-head">
-        <h3>Tokudiverse</h3>
-        <p class="lead">大学のキャンパスをまるごと再現した、防災訓練のメタバース。</p>
-      </div>
-      <div class="toku-shots">
-        <img src="images/web/toku-vr.webp" width="1406" height="787" alt="VRコントローラーを手に、再現されたキャンパスの並木道を歩く視点" loading="lazy">
-        <img src="images/web/toku-title.webp" width="1406" height="789" alt="Tokudiverseのタイトル画面" loading="lazy">
-      </div>
-      <div class="toku-body">
+      <div class="work w-toku" id="toku" role="tabpanel" aria-labelledby="tab-toku">
+        <header><div><h3>Tokudiverse</h3><p class="lead">大学のキャンパスをまるごと再現した、防災訓練のメタバース。</p></div></header>
+        <div class="toku-shots"><img src="images/web/toku-vr.webp" width="1406" height="787" alt="VRコントローラーを手に、再現されたキャンパスの並木道を歩く視点" loading="lazy">
+        <img src="images/web/toku-title.webp" width="1406" height="789" alt="Tokudiverseのタイトル画面" loading="lazy"></div>
         <p>徳島大学のバーチャルキャンパスを舞台にした、防災・避難訓練シミュレーションです。地震・津波・ミサイル避難などのシナリオを体験できます。</p>
         <p><strong>担当はWebGL対応。</strong>広い仮想空間をブラウザ上でも軽快に動かし、インストール不要で、どこでも体験できるようにしています。</p>
         <p class="tech">Unity / VR・XR / WebGL / マルチプレイヤー</p>
-      </div>
-    </div>
-    <div id="research" class="wrap research">
-      <div class="res-text">
-        <h3>研究：広いキャンパスを、<br>ブラウザで軽く動かす</h3>
-        <p>VR機器を持たない人も、ブラウザひとつで防災訓練に参加できる環境を目指す研究です。Unity WebGLにはメモリやテクスチャ圧縮の制約があり、キャンパス全体を一度には読み込めません。</p>
+        <div class="research"><div class="res-text">
+        <h4>研究：広いキャンパスを、<br>ブラウザで軽く動かす</h4>
+        <p>VR機器を持たない人も、ブラウザひとつで防災訓練に参加できる環境を目指す研究です。<span class="nb">Unity WebGL</span>にはメモリやテクスチャ圧縮の制約があり、キャンパス全体を一度には読み込めません。</p>
         <p>そこでAddressablesによる遅延ロードを実装し、必要な場所だけを読み込みます。</p>
         <p class="tech">Unity Addressables / パフォーマンス最適化 / 防災工学 / HCI</p>
-      </div>
-      <figure class="tiles">
-        <canvas id="tiles" width="960" height="600" tabindex="0" role="img" aria-label="遅延ロードの概念図。緑の人を動かすと周囲の区画だけが読み込まれる"></canvas>
-        <figcaption><span id="tileMsg">緑の人を動かしてみてください</span><label class="switch"><input type="checkbox" id="tileAll"><span>ぜんぶ読み込む</span></label></figcaption>
+        </div>
+        <figure class="tiles">
+        <canvas id="tiles" width="960" height="640" tabindex="0" role="img" aria-label="遅延ロードの概念図。目印を動かすと周囲の区画だけが読み込まれる"></canvas>
+        <figcaption><span id="tileMsg">指した場所のまわりだけを読み込みます</span><label class="switch"><input type="checkbox" id="tileAll"><span>ぜんぶ読み込む</span></label></figcaption>
         <p class="note">しくみを伝えるための概念図です。実際の区画や容量とは異なります。</p>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 4 ODD ODDS -->
-  <section id="odd" class="world w-odd">
-    <div class="odd-art" id="oddArt">
-      <img src="images/web/oddodds.webp" width="1386" height="781" alt="ODD ODDSのタイトル画面。赤い部屋に目玉の文字、黒電話、デスクライト" loading="lazy">
-      <div class="odd-dark" aria-hidden="true"></div>
-    </div>
-    <div class="wrap odd-grid">
-      <div class="odd-text">
-        <h3>ODD ODDS</h3>
-        <p class="lead">ギャンブル × ホラー × ローグライク。</p>
+      </figure></div>
+      </div>
+      <div class="work w-ai" id="ai" role="tabpanel" aria-labelledby="tab-ai">
+        <header><div><h3>グー・チョキ・パー<br>画像認識AI</h3><p class="lead">手の写真を見て、どの手かを当てるAI。</p></div></header>
+        <div class="ai-shots"><figure><img src="images/web/ai-paper.webp" width="510" height="560" alt="開いた手をpaperと認識した結果" loading="lazy"></figure><figure><img src="images/web/ai-rock.webp" width="445" height="485" alt="握った手をrockと認識した結果" loading="lazy"></figure><p>実際の認識結果</p></div>
+        <p>Kerasで手の形を認識するCNNモデルを構築しました。データ収集・前処理・学習・推論まで、機械学習の流れをひと通り実装しています。</p>
+        <p class="tech">Python / Keras / 画像認識</p>
+      </div>
+      <div class="work w-odd" id="odd" role="tabpanel" aria-labelledby="tab-odd">
+        <img class="odd-art" src="images/web/oddodds.webp" width="1386" height="781" alt="ODD ODDSのタイトル画面。赤い部屋に目玉の文字、黒電話、デスクライト">
+        <header><div><h3>ODD ODDS</h3><p class="lead">ギャンブル × ホラー × ローグライク。</p></div></header>
         <p>4人の大学生チーム「Limited Fourtune」で開発した3Dゲームです。<strong>2026年10月31日にSteamでリリースしました。</strong>体験版もあります。</p>
         <p class="tech">Unity / チーム開発 / Steam</p>
         <div class="btn-row"><a class="btn btn-red" href="https://store.steampowered.com/app/5159930/" target="_blank" rel="noopener">Steamで見る</a><a class="btn btn-dark" href="https://x.com/Limited4tune" target="_blank" rel="noopener">チームのX</a></div>
       </div>
-      <div class="bet" id="bet">
-        <div class="die-scene"><div class="die" id="die"></div></div>
-        <p class="bet-msg" id="betMsg" aria-live="polite">次の目は、奇数か、偶数か。</p>
-        <div class="bet-btns"><button type="button" data-b="1">奇数<small>ODD</small></button><button type="button" data-b="0">偶数<small>EVEN</small></button></div>
-        <p class="bet-life"><span id="betLife" role="img" aria-label="残り3回"></span><span>連勝 <b id="betWin">0</b></span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 ProxiPass -->
-  <section id="proxi" class="world w-proxi">
-    <div class="wrap">
-      <div class="proxi-head">
-        <h3>ProxiPass</h3>
-        <p class="lead">同じ部屋の相手に、ネットを通さずファイルを渡す。</p>
-      </div>
-      <div class="lan" id="lan">
-        <div class="pc pc-a"><div class="screen"><span class="pc-name">あなた</span>
-          <button class="file" id="file" type="button"><svg viewBox="0 0 60 74" aria-hidden="true"><path d="M4 4h34l18 18v48H4z" fill="#fff" stroke="#0F2742" stroke-width="4" stroke-linejoin="round"/><path d="M38 4v18h18" fill="#FFC93C" stroke="#0F2742" stroke-width="4" stroke-linejoin="round"/><path d="M15 36h30M15 48h30M15 60h18" stroke="#5B5BD6" stroke-width="4" stroke-linecap="round"/></svg><span>研究データ</span><span class="vh">をとなりの席へ送る</span></button></div></div>
-        <div class="cable" aria-hidden="true"><i></i></div>
-        <div class="pc pc-b" id="drop"><div class="screen"><span class="pc-name">となりの席</span><p id="dropMsg">ここにドラッグ</p></div></div>
-      </div>
-      <div class="proxi-body">
-        <img src="images/web/proxipass.webp" width="386" height="651" alt="ProxiPassの送信画面" loading="lazy">
+      <div class="work w-proxi" id="proxi" role="tabpanel" aria-labelledby="tab-proxi">
+        <header><div><h3>ProxiPass</h3><p class="lead">同じ部屋の相手に、ネットを通さずファイルを渡す。</p></div></header>
+        <div class="proxi-body"><img src="images/web/proxipass.webp" width="386" height="651" alt="ProxiPassの送信画面" loading="lazy">
         <div>
           <p>研究室での情報共有のために作った、LAN内P2Pファイル共有アプリです。</p>
           <ul>
@@ -246,54 +153,44 @@
           <p>インストーラーはGitHubからダウンロードできます。</p>
           <p class="tech">HTML / CSS / JS / LAN・P2P</p>
           <a class="btn btn-ink" href="https://github.com/Teru0822/ProxiPass" target="_blank" rel="noopener">GitHubで見る</a>
-        </div>
+        </div></div>
       </div>
+      <button class="btn btn-ghost next" id="nextWork" type="button"></button>
     </div>
-  </section>
-
-  <!-- 6 AI -->
-  <section id="ai" class="world w-ai">
-    <div class="wrap ai-grid">
-      <div class="ai-text">
-        <h3>グー・チョキ・パー<br>画像認識AI</h3>
-        <p class="lead">手の写真を見て、どの手かを当てるAI。</p>
-        <p>Kerasで手の形を認識するCNNモデルを構築しました。データ収集・前処理・学習・推論まで、機械学習の流れをひと通り実装しています。</p>
-        <p class="tech">Python / Keras / 画像認識</p>
-        <div class="ai-shots"><figure><img src="images/web/ai-paper.webp" width="510" height="560" alt="開いた手をpaperと認識した結果" loading="lazy"></figure><figure><img src="images/web/ai-rock.webp" width="445" height="485" alt="握った手をrockと認識した結果" loading="lazy"></figure><p>実際の認識結果</p></div>
-      </div>
-      <div class="janken" id="janken">
-        <div class="arena"><div class="hand me" id="handMe"></div><p id="jkRes" aria-live="polite">最初は、グー。</p><div class="hand cpu" id="handCpu"></div></div>
-        <div class="jk-btns" id="jkBtns"></div>
-        <div class="mind"><p id="mindMsg">続けるほど、あなたのクセを読みます</p><div class="bars" id="bars"></div><p class="score">あなた <b id="sMe">0</b>　あいこ <b id="sDraw">0</b>　相手 <b id="sCpu">0</b></p></div>
-        <p class="note">出した手の順番から次を予想する、このページ用の小さなプログラムです。作品の画像認識AIとは別のものです。</p>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <!-- ================= SKILLS ================= -->
 <section id="skills">
   <div class="wrap">
-    <h2>技術は、作品とつながっています。</h2>
-    <p class="sk-sub">技術か作品を選ぶと、どこで使ったかがわかります。</p>
-    <p class="sk-now" id="skNow" aria-live="polite"></p>
-    <div class="sk" id="sk"><svg id="skSvg" aria-hidden="true"></svg><div class="sk-tech" id="skTech"></div><div class="sk-work" id="skWork"></div></div>
+    <h2>技術</h2>
+    <p>作品ごとに、使った技術をまとめました。</p>
+    <dl class="sk-list">
+      <div><dt>Heaven's Fortress</dt><dd>C++、OpenGL、SDL、Blender、マルチプレイヤー、Git / GitHub</dd></div>
+      <div><dt>OpenGL講座</dt><dd>C++、OpenGL、SDL、Blender</dd></div>
+      <div><dt>Tokudiverse</dt><dd>Unity、C#、WebGL、VR、Photon Fusion、マルチプレイヤー、防災シミュレーション、メタバース空間のWeb化</dd></div>
+      <div><dt>画像認識AI</dt><dd>Python、Keras、画像認識</dd></div>
+      <div><dt>ODD ODDS</dt><dd>Unity、C#、Steam、チーム開発</dd></div>
+      <div><dt>ProxiPass</dt><dd>HTML / CSS / JS、LAN P2Pアプリ、Git / GitHub</dd></div>
+      <div><dt>地図製作会社の開発</dt><dd>C++、Qt / QtGIS、PyAutoGUI / RPA</dd></div>
+      <div><dt>ほかに使ったことがあるもの</dt><dd>URP、Substance 3D Painter、conda、Blenderアドオン開発、Cloudflare Tunnel、美波町・小学生避難訓練</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ================= FINALE ================= -->
-<section id="finale">
-  <div class="stage" id="finStage"></div>
+<!-- ================= CONTACT ================= -->
+<section id="contact">
   <div class="fin-copy">
-    <h2 id="finTitle">おつかれさまでした。</h2>
-    <p id="finMsg"></p>
-    <div class="hero-cta"><a class="btn btn-sun" id="finNext" href="#hf">まだの作品へ</a><a class="btn btn-ghost" href="https://github.com/Teru0822" target="_blank" rel="noopener">GitHub</a><a class="btn btn-ghost" href="#hero">朝の島にもどる</a></div>
+    <h2>連絡先</h2>
+    <p>作品へのご感想やお仕事のご相談は、メールでお気軽にどうぞ。</p>
+    <a class="mail" href="mailto:terucam0822@gmail.com">terucam0822@gmail.com</a>
+    <div class="btn-row"><a class="btn btn-ghost" href="https://github.com/Teru0822" target="_blank" rel="noopener">GitHub</a><a class="btn btn-ghost" href="https://x.com/Limited4tune" target="_blank" rel="noopener">チームのX</a></div>
   </div>
 </section>
 </main>
 
-<div class="toast" id="toast" role="status" hidden><i aria-hidden="true"></i><p></p><a href="#"></a></div>
-
+<script src="js/geo.js"></script>
+<script src="js/ao.js"></script>
 <script src="js/world.js"></script>
 <script src="js/main.js"></script>
 </body>

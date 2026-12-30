@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terumi Yamashita | Portfolio</title>
+<meta name="description" content="Portfolio of Terumi Yamashita, a student engineer at Tokushima University, Japan. Six projects, including a 3D game written with only OpenGL and SDL, a disaster-drill metaverse, and a game out now on Steam.">
+<meta property="og:title" content="Terumi Yamashita | Portfolio">
+<meta property="og:description" content="Building worlds from scratch. The portfolio of a student engineer at Tokushima University, Japan.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://teru0822.github.io/portfolio/en/">
+<link rel="alternate" hreflang="ja" href="https://teru0822.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://teru0822.github.io/portfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://teru0822.github.io/portfolio/">
+<meta name="theme-color" content="#0C5FA6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C5FA6'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23FFC93C'/%3E%3Cpath d='M0 20q4-3 8 0t8 0 8 0 8 0v12H0z' fill='%2329C3CF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+2:wght@500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-name" href="#hero">Portfolio</a>
+  <nav aria-label="On this page">
+    <a href="#about">About</a>
+    <a href="#works">Work</a>
+    <a href="#skills">Skills</a>
+    <a class="nav-mail" href="#contact">Contact</a>
+    <a class="lang" href="../index.html" hreflang="ja" lang="ja" aria-label="日本語版">日本語</a>
+  </nav>
+</header>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="over" id="over">
+  <nav class="labels" id="labels" aria-label="Projects on the island"></nav>
+  <nav class="map" id="map" aria-label="Map of the island"></nav>
+  <div class="hud" id="hud" hidden>
+    <p class="hud-keys"><span class="for-key">Drive with the arrow keys</span><span class="for-touch">Press and hold where you want to go</span></p>
+    <button class="btn btn-ink" id="exitBtn" type="button">Stop driving</button>
+  </div>
+  <a class="near" id="near" href="#hf" hidden><span id="nearName"></span><small>See this project</small></a>
+</div>
+<main>
+<!-- ================= HERO ================= -->
+<section id="hero" class="view">
+  <div class="hero-copy">
+    <h1>Terumi Yamashita<span lang="ja">山下輝海</span></h1>
+    <p class="hero-lead">Building worlds<br> from scratch.</p>
+    <p class="hero-sub">I’m a student engineer at Tokushima University in Japan. My 3D game, written with only OpenGL and SDL, won the top prize in a university competition. ODD ODDS, a game I made with a team, is out now on Steam.</p>
+    <div class="btn-row">
+      <a class="btn btn-sun" href="#works">See my work</a>
+      <button class="btn btn-ghost" id="driveBtn" type="button">Drive the island</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap"><div class="panel about">
+    <h2>About me</h2>
+    <p class="lead">I’m a student and aspiring engineer who picks the right technology for each thing I want to build.</p>
+    <dl>
+          <div><dt>Work</dt><dd><b>CAD plugin development at a mapmaking company</b>Now in my fourth year there part-time. I write plugins in C++ (Qt) and automate their testing with RPA.</dd></div>
+          <div><dt>Research</dt><dd><b>A virtual campus for disaster drills</b>I’m bringing Tokudiverse to WebGL, so anyone can join with just a browser.</dd></div>
+          <div><dt>Games</dt><dd><b>Making 3D games and releasing them</b>One, written with only OpenGL and SDL, won the top prize in a university competition. ODD ODDS, made with a team, is out now on Steam.</dd></div>
+        </dl>
+    <details><summary>Read more</summary>
+        <p>I’m a student at Tokushima University who wants to become an engineer. I choose the technology to fit what I want to make, from low-level 3D games using only OpenGL and SDL to <strong>a Steam game and a metaverse built with Unity</strong>.</p>
+        <p>I’ve worked part-time at a mapmaking company since I started university, and this is my fourth year. I’m in the <strong>plugin development section</strong> for the company’s own CAD software, where I mainly write plugins in <strong>C++ (Qt)</strong>. Recently I’ve also been handling plugin testing, from drawing up the test flowcharts to automating the tests with <strong>RPA using PyAutoGUI</strong>.</p>
+        <p>In my lab, we’re developing <strong>Tokudiverse</strong>, a virtual campus for disaster drills. My part is the <strong>WebGL version</strong>: making a very large campus run smoothly in a browser, so that anyone, anywhere can play through scenarios such as earthquakes, tsunamis and missile alerts.</p>
+        <p>On my own, I’ve learned the whole process of making models and textures from scratch in Blender, then loading and rendering them in OpenGL. I share what I’ve learned in <strong>tutorial videos</strong> for people on the same path. I’ve also built an AI with <strong>Keras</strong> that recognizes rock, paper and scissors hand signs.</p>
+    </details>
+  </div></div>
+</section>
+
+<!-- ================= WORKS ================= -->
+<section id="works">
+  <div class="wrap">
+    <h2 class="vh">Work</h2>
+    <div class="tabs" role="tablist" aria-label="Choose a project">
+      <button type="button" role="tab" id="tab-hf" aria-controls="hf" aria-selected="true"><img src="../images/web/hf-street.webp" alt="" width="88" height="66"><span><b>Heaven's Fortress</b><small>3D multiplayer game</small></span></button>
+      <button type="button" role="tab" id="tab-gl" aria-controls="gl" aria-selected="false" tabindex="-1"><img src="../images/web/video-2.webp" alt="" width="88" height="66"><span><b>OpenGL Tutorials</b><small>Video series</small></span></button>
+      <button type="button" role="tab" id="tab-toku" aria-controls="toku" aria-selected="false" tabindex="-1"><img src="../images/web/toku-vr.webp" alt="" width="88" height="66"><span><b>Tokudiverse</b><small>Disaster-drill metaverse</small></span></button>
+      <button type="button" role="tab" id="tab-ai" aria-controls="ai" aria-selected="false" tabindex="-1"><img src="../images/web/ai-paper.webp" alt="" width="88" height="66"><span><b>Hand Sign AI</b><small>Machine learning</small></span></button>
+      <button type="button" role="tab" id="tab-odd" aria-controls="odd" aria-selected="false" tabindex="-1"><img src="../images/web/oddodds.webp" alt="" width="88" height="66"><span><b>ODD ODDS</b><small>Out now on Steam</small></span></button>
+      <button type="button" role="tab" id="tab-proxi" aria-controls="proxi" aria-selected="false" tabindex="-1"><img src="../images/web/proxipass.webp" alt="" width="88" height="66"><span><b>ProxiPass</b><small>File sharing</small></span></button>
+    </div>
+    <div class="stage">
+      <div class="work w-hf" id="hf" role="tabpanel" aria-labelledby="tab-hf">
+        <header><div><h3>Heaven's Fortress</h3><p class="lead">A four-player 3D world written with only OpenGL and SDL.</p></div><p class="seal"><b>Top Prize</b><span>University<br>competition</span></p></header>
+        <div class="shots" role="group" aria-label="Screenshots of the game">
+          <div class="shot-tabs" id="shotTabs"></div>
+          <figure><div class="shot" id="shot"><img id="shotImg" src="../images/web/hf-street.webp" alt="A street lined with brick houses" width="1600" height="900"><button type="button" id="shotPrev" aria-label="Previous picture"></button><button type="button" id="shotNext" aria-label="Next picture"></button></div>
+          <figcaption aria-live="polite"><b id="shotName"></b><span id="shotNo"></span></figcaption></figure>
+        </div>
+        <div class="cols"><p>Four mini-games in a single world. I built it on Linux, with UDP networking. I was new to C++, and I wrote the code myself without using AI.</p>
+        <p>After the competition I refactored it to run on Windows, Linux and macOS, and published it on GitHub. The README explains how to build it.</p></div>
+        <p class="tech">C++ / OpenGL / SDL / UDP networking / Cross-platform</p>
+        <a class="btn btn-sun" href="https://github.com/Teru0822/Heaven-sFortress" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <div class="work w-gl" id="gl" role="tabpanel" aria-labelledby="tab-gl">
+        <header><div><h3>OpenGL 3D Game<br> Tutorial Series</h3><p class="lead">Once I could make a 3D game, I made videos showing how. (In Japanese)</p></div></header>
+        <div class="videos"><article><button class="yt" type="button" data-v="2qXD-DStvgk" data-t="1651" aria-label="Play part 1"><img src="../images/web/video-1.webp" width="960" height="540" alt="" loading="lazy"></button><p><b>Making a 3D Game with OpenGL: <span class="nb">Part 1</span></b><a href="https://www.youtube.com/watch?v=2qXD-DStvgk&amp;t=1651s" target="_blank" rel="noopener">Watch on YouTube</a></p></article>
+      <article><button class="yt" type="button" data-v="Q8Nb7K4do-M" data-t="2" aria-label="Play parts 2 and 3"><img src="../images/web/video-2.webp" width="960" height="540" alt="" loading="lazy"></button><p><b>Making a 3D Game with OpenGL: <span class="nb">Parts 2 and 3</span></b><a href="https://www.youtube.com/watch?v=Q8Nb7K4do-M&amp;t=2s" target="_blank" rel="noopener">Watch on YouTube</a></p></article></div>
+        <p>The series covers making models and textures from scratch in Blender, loading them in OpenGL, and getting them running as a 3D game. It’s for anyone who wants to learn low-level development.</p>
+        <p class="tech">C++ / OpenGL / Blender / SDL</p>
+      </div>
+      <div class="work w-toku" id="toku" role="tabpanel" aria-labelledby="tab-toku">
+        <header><div><h3>Tokudiverse</h3><p class="lead">A disaster-drill metaverse that recreates an entire university campus.</p></div></header>
+        <div class="toku-shots"><img src="../images/web/toku-vr.webp" width="1406" height="787" alt="First-person view holding a VR controller on a tree-lined path in the recreated campus" loading="lazy">
+        <img src="../images/web/toku-title.webp" width="1406" height="789" alt="The Tokudiverse title screen" loading="lazy"></div>
+        <p>A disaster and evacuation drill simulation set on a virtual Tokushima University campus. Scenarios include earthquakes, tsunamis and missile alerts.</p>
+        <p><strong>I’m responsible for the WebGL version.</strong> I’m making this large virtual space run smoothly in a browser, so people can try it anywhere without installing anything.</p>
+        <p class="tech">Unity / VR, XR / WebGL / Multiplayer</p>
+        <div class="research"><div class="res-text">
+        <h4>Research: running a large campus smoothly in a browser</h4>
+        <p>The goal is to let people without VR equipment join disaster drills with just a browser. <span class="nb">Unity WebGL</span> has limits on memory and texture compression, so the whole campus can’t be loaded at once.</p>
+        <p>So I implemented lazy loading with Addressables, which loads only the places that are needed.</p>
+        <p class="tech">Unity Addressables / Performance optimization / Disaster prevention engineering / HCI</p>
+        </div>
+        <figure class="tiles">
+        <canvas id="tiles" width="960" height="640" tabindex="0" role="img" aria-label="Concept diagram of lazy loading. Move the marker and only the areas around it load"></canvas>
+        <figcaption><span id="tileMsg">Only the areas around your pointer load</span><label class="switch"><input type="checkbox" id="tileAll"><span>Load everything</span></label></figcaption>
+        <p class="note">This is a concept diagram. The real areas and data sizes are different.</p>
+      </figure></div>
+      </div>
+      <div class="work w-ai" id="ai" role="tabpanel" aria-labelledby="tab-ai">
+        <header><div><h3>Rock, Paper, Scissors<br> Hand Sign AI</h3><p class="lead">An AI that looks at a photo of a hand and tells which sign it is.</p></div></header>
+        <div class="ai-shots"><figure><img src="../images/web/ai-paper.webp" width="510" height="560" alt="An open hand recognized as paper" loading="lazy"></figure><figure><img src="../images/web/ai-rock.webp" width="445" height="485" alt="A closed fist recognized as rock" loading="lazy"></figure><p>Actual recognition results</p></div>
+        <p>I built a CNN model with Keras that recognizes hand shapes. I implemented the full machine learning workflow: data collection, preprocessing, training and inference.</p>
+        <p class="tech">Python / Keras / Image recognition</p>
+      </div>
+      <div class="work w-odd" id="odd" role="tabpanel" aria-labelledby="tab-odd">
+        <img class="odd-art" src="../images/web/oddodds.webp" width="1386" height="781" alt="The ODD ODDS title screen: a red room with eyeball lettering, a black telephone and a desk lamp">
+        <header><div><h3>ODD ODDS</h3><p class="lead">Gambling × horror × roguelike.</p></div></header>
+        <p>A 3D game developed by Limited Fourtune, a team of four university students. <strong>It was released on Steam on October 31, 2026.</strong> A demo is also available.</p>
+        <p class="tech">Unity / Team development / Steam</p>
+        <div class="btn-row"><a class="btn btn-red" href="https://store.steampowered.com/app/5159930/" target="_blank" rel="noopener">View on Steam</a><a class="btn btn-dark" href="https://x.com/Limited4tune" target="_blank" rel="noopener">Team on X</a></div>
+      </div>
+      <div class="work w-proxi" id="proxi" role="tabpanel" aria-labelledby="tab-proxi">
+        <header><div><h3>ProxiPass</h3><p class="lead">Hand a file to someone in the same room without going through the internet.</p></div></header>
+        <div class="proxi-body"><img src="../images/web/proxipass.webp" width="386" height="651" alt="The ProxiPass send screen" loading="lazy">
+        <div>
+          <p>A peer-to-peer file sharing app for local networks, made for sharing information in my lab.</p>
+          <ul>
+            <li><b>No size limit</b>There’s no cap on file size, unlike on Discord.</li>
+            <li><b>No links to send</b>You don’t have to pass around a URL, as you would with an upload service.</li>
+            <li><b>Just drag and drop</b>While the app is open, you can also use text chat.</li>
+          </ul>
+          <p>The installer can be downloaded from GitHub.</p>
+          <p class="tech">HTML / CSS / JS / LAN, P2P</p>
+          <a class="btn btn-ink" href="https://github.com/Teru0822/ProxiPass" target="_blank" rel="noopener">View on GitHub</a>
+        </div></div>
+      </div>
+      <button class="btn btn-ghost next" id="nextWork" type="button"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p>The technologies I used, listed by project.</p>
+    <dl class="sk-list">
+      <div><dt>Heaven's Fortress</dt><dd>C++, OpenGL, SDL, Blender, multiplayer, Git / GitHub</dd></div>
+      <div><dt>OpenGL Tutorials</dt><dd>C++, OpenGL, SDL, Blender</dd></div>
+      <div><dt>Tokudiverse</dt><dd>Unity, C#, WebGL, VR, Photon Fusion, multiplayer, disaster simulation, bringing metaverse spaces to the web</dd></div>
+      <div><dt>Hand Sign AI</dt><dd>Python, Keras, image recognition</dd></div>
+      <div><dt>ODD ODDS</dt><dd>Unity, C#, Steam, team development</dd></div>
+      <div><dt>ProxiPass</dt><dd>HTML / CSS / JS, LAN P2P app, Git / GitHub</dd></div>
+      <div><dt>Work at the mapmaking company</dt><dd>C++, Qt / QtGIS, PyAutoGUI / RPA</dd></div>
+      <div><dt>Other experience</dt><dd>URP, Substance 3D Painter, conda, Blender add-on development, Cloudflare Tunnel, evacuation drill for elementary school children in Minami Town</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="fin-copy">
+    <h2>Contact</h2>
+    <p>Thoughts on my projects or a job to discuss? Feel free to email me.</p>
+    <a class="mail" href="mailto:terucam0822@gmail.com">terucam0822@gmail.com</a>
+    <div class="btn-row"><a class="btn btn-ghost" href="https://github.com/Teru0822" target="_blank" rel="noopener">GitHub</a><a class="btn btn-ghost" href="https://x.com/Limited4tune" target="_blank" rel="noopener">Team on X</a></div>
+  </div>
+</section>
+</main>
+
+<script src="../js/geo.js"></script>
+<script src="../js/ao.js"></script>
+<script src="../js/world.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
